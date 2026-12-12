@@ -84,16 +84,16 @@ module.exports = {
         }
       }
     },
-    {
-      name: '@electron-forge/maker-rpm',
-      // platforms: ['linux'],
-      config: {
-        options: {
-          maintainer: 'Zhihui Zou',
-          homepage: 'https://github.com/zzou21/BasicTools'
-        }
-      }
-    },
+    // {
+    //   name: '@electron-forge/maker-rpm',
+    //   // platforms: ['linux'],
+    //   config: {
+    //     options: {
+    //       maintainer: 'Zhihui Zou',
+    //       homepage: 'https://github.com/zzou21/BasicTools'
+    //     }
+    //   }
+    // },
     {
       name: '@electron-forge/maker-zip',
       // platforms: ['darwin']
