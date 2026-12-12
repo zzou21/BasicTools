@@ -43,13 +43,10 @@
 
 .action-btn:hover {
   border-color: var(--accent);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
+  /* background: var(--surface-hover); */
+  /* transform: translateY(-2px); */
 }
 
-.action-btn:active {
-  transform: translateY(0);
-}
 
 .action-btn:disabled {
   opacity: 0.4;
@@ -186,4 +183,24 @@
   padding: 0;
   line-height: 2;
   text-align: center;  
+}
+
+/* for output directory shortcuts */
+
+.shortcut-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.shortcut-btn {
+  padding: 6px 10px;
+}
+
+.shortcut-btn.is-active {
+  border-color: var(--accent);
+}
+
+.hidden {
+  display: none !important;
 }

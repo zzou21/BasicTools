@@ -114,7 +114,7 @@ body {
 .menubar__item:hover {
   border-color: var(--accent);
   background: var(--surface-hover);
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
 }
 
 .menubar__item:active {
@@ -160,8 +160,8 @@ body {
 
 .tool-btn:hover {
   border-color: var(--accent);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
+  /* background: var(--surface-hover); */
+  /* transform: translateY(-2px); */
 }
 
 .tool-btn:active {
@@ -177,7 +177,6 @@ body {
 .tool-btn__icon {
   font-size: 20px;
   line-height: 1;
-  /* TODO: replace emoji with local SVG icons if preferred */
 }
 
 .tool-btn__name {
@@ -221,21 +220,12 @@ body {
   animation: fadeUp 0.5s 0.3s ease both;
 }
 
-/* Animation */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 /* scroll bar */
 ::-webkit-scrollbar       { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-
-
 /* more text fonts */
-
 
 .section__description {
   font-size: 11px;

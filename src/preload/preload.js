@@ -16,8 +16,10 @@ contextBridge.exposeInMainWorld('api', {
   selectDirectory: ()         => ipcRenderer.invoke('select-directory'),
   searchFiles:     (dir, term)=> ipcRenderer.invoke('search-files', dir, term),
   openFile:        (filePath) => ipcRenderer.send('open-file', filePath),
+  getDefaultDirs:  ()         => ipcRenderer.invoke('get-default-dirs'),
 
-  // I will add more tool functions below this.
+
+  // Will add more tool functions below this.
 })
 
 // This is for image converter tool:

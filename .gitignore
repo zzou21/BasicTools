@@ -1,3 +1,7 @@
+entitlements.mac.plist
+
+internalWorkFlow
+
 # Ignore folder containing non-code files
 NonCode
 

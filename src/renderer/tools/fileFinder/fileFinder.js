@@ -16,38 +16,66 @@ window.addEventListener('DOMContentLoaded', () => {
   const changeDirBtn   = document.getElementById('changeDirBtn')
 
   let currentResults = []
+  let currentDirectory = null
 
   // helper functions:
-  // help to print out just the file name and not full file path in the search results:
-  function getFileName(filePath) {
-    return filePath.split("/").pop()
+  function getFileName(filePath, dirPath) {
+    // returns two constants 
+    const relativePath = filePath.slice(dirPath.length);
+    const parts = relativePath.split(/[\\/]/).filter(Boolean);
+    const fileName = parts.pop();
+    const subFolderString = parts.length > 0 ? parts.join("/") : "/";
+    return { subFolderString, fileName };
+  }
+    
+  let defaultDirs = {}
+  const shortcutBtns = document.querySelectorAll('.shortcut-btn')
+
+  function setDirectory(dirPath) {
+    if (!dirPath) return
+
+    currentDirectory = dirPath
+    selectedDir.textContent = "Searching in directory: "+ dirPath
+    selectedDir.title = dirPath
+    searchInput.disabled = false
+    searchBtn.disabled = false
+    resetResults()
+    searchInput.focus()
+
+    // highlight the shortcut that matches the current folder, if any
+    shortcutBtns.forEach(btn => {
+      btn.classList.toggle('is-active', defaultDirs[btn.dataset.dir] === dirPath)
+    })
   }
 
   async function selectDirectory() {
     const dirPath = await window.api.selectDirectory()
-    if (!dirPath) return
-
-    selectedDir.textContent = dirPath
-    searchInput.disabled = false
-    searchBtn.disabled = false
-    searchInput.focus()
-
-    resetResults()
+    setDirectory(dirPath)
   }
+    
+  shortcutBtns.forEach(btn => {
+    btn.addEventListener('click', () => setDirectory(defaultDirs[btn.dataset.dir]))
+  })
+
+  // start on the Desktop
+  window.api.getDefaultDirs().then(dirs => {
+    defaultDirs = dirs
+    setDirectory(dirs.desktop)
+  })
 
   async function performSearch() {
     const term = searchInput.value.trim()
     if (!term) return
 
-    const dirPath = selectedDir.textContent
-    resultsCount.textContent = 'Searching...'
+    const dirPath = currentDirectory
+    resultsCount.textContent = 'Searching... (larger folders might take longer to search)'
     resultsSection.style.display = 'block'
     resultsList.innerHTML = ''
     actionsRow.style.display = 'none'
 
     currentResults = await window.api.searchFiles(dirPath, term)
 
-    resultsCount.textContent = `${currentResults.length} result${currentResults.length !== 1 ? 's' : ''} found`
+    resultsCount.textContent = `${currentResults.length} result${currentResults.length !== 1 ? 's' : ''} found in ${currentDirectory}`
 
     if (currentResults.length === 0) {
       actionsRow.style.display = 'flex'
@@ -57,9 +85,11 @@ window.addEventListener('DOMContentLoaded', () => {
     // Render result items
     currentResults.forEach((filePath, index) => {
       const li = document.createElement('li')
+      const {subFolderString, fileName} = getFileName(filePath, dirPath)
       li.className = 'result-item'
       li.innerHTML = `
-        <span class="result-item__path" title="${filePath}">${getFileName(filePath)}</span>
+        <span class="result-item__path" title="${filePath}"><b>Subfolder:</b> ${subFolderString}</span>
+        <span class="result-item__path" title="${filePath}"><b>File name:</b> ${fileName}</span>
         <button class="result-item__open" data-index="${index}">Open</button>
       `
       resultsList.appendChild(li)

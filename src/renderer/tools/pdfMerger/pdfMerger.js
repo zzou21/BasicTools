@@ -18,9 +18,24 @@ window.addEventListener('DOMContentLoaded', () => {
   let outputDir     = null
   let lastOutputPath = null
 
+  let defaultDirs = {}
+  const shortcutBtns = document.querySelectorAll('.shortcut-btn')
+
+  function setOutputDir(dir) {
+    if (!dir) return
+    outputDir = dir
+    outputDirLabel.textContent = dir
+    outputDirLabel.title = dir   // full path on hover
+    shortcutBtns.forEach(btn => {
+      btn.classList.toggle('is-active', defaultDirs[btn.dataset.dir] === dir)
+    })
+    resultSection.classList.add('hidden')
+    updateMergeBtn()
+  }
+
   // helper functions
   function getFileName(filePath) {
-    return filePath.split('/').pop()
+    return filePath.split(/[\\/]/).pop()
   }
 
   function updateMergeBtn() {
@@ -140,11 +155,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // select output dir
   selectOutputDirBtn.addEventListener('click', async () => {
-    const dir = await window.pdfMergerApi.selectOutputDir()
-    if (!dir) return
-    outputDir = dir
-    outputDirLabel.textContent = dir
-    updateMergeBtn()
+    setOutputDir(await window.pdfMergerApi.selectOutputDir())
+  })
+
+  shortcutBtns.forEach(btn => {
+    btn.addEventListener('click', () => setOutputDir(defaultDirs[btn.dataset.dir]))
+  })
+
+  // start with Desktop as the save location
+  window.api.getDefaultDirs().then(dirs => {
+    defaultDirs = dirs
+    setOutputDir(dirs.desktop)
   })
 
   // merge

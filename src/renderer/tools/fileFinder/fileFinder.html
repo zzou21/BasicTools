@@ -21,15 +21,21 @@
 
       <div class="divider"></div>
 
-      <!-- select folder or directoy -->
+      <!-- select folder or directory -->
       <div class="section">
+
+        <div class="shortcut-row">
+          <button class="action-btn shortcut-btn" data-dir="desktop">Shortcut: Desktop folder</button>
+          <button class="action-btn shortcut-btn" data-dir="downloads">Shortcut: Downloads folder</button>
+          <button class="action-btn shortcut-btn" data-dir="documents">Shortcut: Documents folder</button>
+          <button class="action-btn" id="selectDirBtn">Choose Another Folder to Search</button>
+        </div>
+
         <div class="dir-row">
           <span id="selectedDir" class="dir-label">No directory selected</span>
         </div>
-      <button class="action-btn" id="selectDirBtn">Choose Folder</button>
 
       </div>
-
       <!-- Search Bar -->
       <div class="section">
         <div class="search-row">

@@ -1,6 +1,6 @@
 /* for the pdfMerger tool */
 
-const { ipcMain, dialog } = require('electron/main')
+const { app, BrowserWindow, ipcMain, dialog } = require('electron/main')
 const path = require('node:path')
 const fs = require('node:fs')
 const { PDFDocument } = require('pdf-lib')
@@ -19,10 +19,24 @@ ipcMain.handle('merger-select-files', async () => {
 ipcMain.handle('merger-select-output-dir', async () => {
   const result = await dialog.showOpenDialog({
     title: 'Select Output Directory',
-    properties: ['openDirectory']
+    properties: ['openDirectory', 'createDirectory'],
+    defaultPath: app.getPath('desktop'),
+    
   })
   return result.canceled ? null : result.filePaths[0]
 })
+
+// // Open a directory picker and return the chosen path
+// ipcMain.handle('select-directory', async (event) => {
+//   const win = BrowserWindow.fromWebContents(event.sender)
+//   const result = await dialog.showOpenDialog(win, {
+//     properties: ['openDirectory'],
+//     title: 'Select a directory to search',
+//     defaultPath: app.getPath('desktop'),
+//   })
+//   return result.canceled ? null : result.filePaths[0]
+// })
+
 
 //merge
 ipcMain.handle('merger-merge', async (event, { files, outputDir, outputName }) => {

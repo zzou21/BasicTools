@@ -44,12 +44,17 @@
       <!-- select output Directory -->
       <section class="section">
         <p class="section__label">2. Save Location</p>
-        <p class="section__description">Where would your merged PDF to be stored at.</p>
+        <p class="section__description">Where would you like your merged PDF to be saved?</p>
+
+        <div class="shortcut-row">
+          <button class="action-btn shortcut-btn" data-dir="desktop">Desktop</button>
+          <button class="action-btn shortcut-btn" data-dir="documents">Documents</button>
+          <button class="action-btn" id="selectOutputDirBtn">Choose Another Folder</button>
+        </div>
+        
         <div class="row">
           <span id="outputDirLabel" class="dir-label">No folder selected</span>
         </div>
-        <button class="action-btn" id="selectOutputDirBtn">Choose Folder</button>
-
       </section>
 
       <!-- select a name for combined pdf -->

@@ -49,7 +49,7 @@
 
 .action-btn:hover {
   border-color: var(--accent);
-  background: var(--surface-hover);
+  /* background: var(--surface-hover); */
 }
 
 .action-btn:disabled {

@@ -6,6 +6,7 @@ const path = require('node:path')
 const fs = require('node:fs')
 require('./tools/imageConverter')
 require('./tools/pdfMerger')
+require('./tools/fileFinder')
 
 
 // listener for different tools being called by buttons and provide file paths for destinations
@@ -55,60 +56,3 @@ app.on('window-all-closed', () => {
 ipcMain.on('open-external', (event, url) => {
   shell.openExternal(url)
 })
-
-
-// ========
-// Code below are for file finder tool
-// Open a directory picker and return the chosen path
-ipcMain.handle('select-directory', async () => {
-  const result = await dialog.showOpenDialog({
-    properties: ['openDirectory'],
-    title: 'Select a directory to search'
-  })
-  return result.canceled ? null : result.filePaths[0]
-})
-
-// Recursively search for files matching a term
-ipcMain.handle('search-files', async (event, startPath, searchTerm) => {
-  searchTerm = searchTerm.toLowerCase()
-  const results = []
-  const stack = [path.resolve(startPath)]
-
-  while (stack.length > 0) {
-    const current = stack.pop()
-    let entries
-    try {
-      entries = fs.readdirSync(current, { withFileTypes: true })
-    } catch {
-      continue // skip directories we can't read
-    }
-
-    for (const entry of entries) {
-      if (entry.name.startsWith('.')) continue // skip hidden files
-
-      const fullPath = path.join(current, entry.name)
-      try {
-        if (entry.isDirectory()) {
-          stack.push(fullPath)
-        } else if (entry.isFile()) {
-          if (entry.name.toLowerCase().includes(searchTerm)) {
-            results.push(fullPath)
-          }
-        }
-      } catch {
-        continue // skip entries we can't stat
-      }
-    }
-  }
-
-  return results
-})
-
-// Open a file with the system default app
-ipcMain.on('open-file', (event, filePath) => {
-  shell.openPath(filePath)
-})
-
-// ==========
-
-// Code below are for image converter tool

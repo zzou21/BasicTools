@@ -140,7 +140,7 @@ const extMap = {
     outputDirLabel.textContent = dir
   })
 
-  // ── Collect renames ──────────────────────────────────────
+  //  Collect renames 
   function collectRenames() {
     const renames = {}
     renameList.querySelectorAll('.rename-input').forEach(input => {
@@ -155,7 +155,7 @@ const extMap = {
     return renames
   }
 
-  // ── Convert ──────────────────────────────────────────────
+  // Convert 
   convertBtn.addEventListener('click', async () => {
     if (selectedFiles.length === 0) return
 

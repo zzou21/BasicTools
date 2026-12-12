@@ -13,7 +13,7 @@ const FORMAT_MAP = {
   tiff: { ext: 'tiff', mime: 'image/tiff' },
   gif:  { ext: 'gif',  mime: 'image/gif'  },
   bmp:  { ext: 'bmp',  mime: 'image/bmp'  },
-  pdf:  { ext: 'pdf',  mime: null         },
+  pdf:  { ext: 'pdf',  mime: null},
 }
 
 async function toJimpReadableBuffer(filePath) {

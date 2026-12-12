@@ -3,14 +3,14 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 /* Directory row */
 .dir-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .dir-label {
@@ -52,7 +52,7 @@
 
 /* Action buttons */
 .action-btn {
-  padding: 10px 18px;
+  padding: 5px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -66,7 +66,7 @@
 
 .action-btn:hover {
   border-color: var(--accent);
-  background: var(--surface-hover);
+  /* background: var(--surface-hover); */
 }
 
 .action-btn:disabled {
@@ -92,26 +92,29 @@
 
 .result-item {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: 6px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 12px;
-  gap: 10px;
+  gap: 5px;
+
 }
 
 .result-item__path {
   flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
   color: var(--text-muted);
 }
 
 .result-item__open {
   font-size: 11px;
+  flex-shrink: 0;
   padding: 4px 10px;
   background: transparent;
   border: 1px solid var(--border);
@@ -141,4 +144,20 @@
   padding: 0;
   line-height: 2;
   text-align: center;  
+}
+
+/* for the short cuts to desktop, download, and documents  */
+.shortcut-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.shortcut-btn {
+  padding: 6px 10px;
+}
+
+.shortcut-btn.is-active {
+  border-color: var(--accent);
+  /* background: var(--surface-hover); */
 }

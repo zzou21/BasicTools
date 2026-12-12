@@ -21,6 +21,11 @@ module.exports = {
     icon: './assets/icon',
     name: 'Basic Tools',
     executableName: 'BasicTools',
+    extendInfo: {
+    NSDesktopFolderUsageDescription: 'File Finder searches your Desktop for the files you look up.',
+    NSDownloadsFolderUsageDescription: 'File Finder searches your Downloads folder for the files you look up.',
+    NSDocumentsFolderUsageDescription: 'File Finder searches your Documents folder for the files you look up.',
+    },
     ...(process.platform === 'darwin' && {
       osxSign: {
         identity: 'Developer ID Application: Zhihui Zou (AQ22UGTB48)',
