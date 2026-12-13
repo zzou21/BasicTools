@@ -15,7 +15,7 @@ def fileFinder(directoryToSearch, searchTerm):
             if oneItem.name.startswith("."):
                 continue
             if oneItem.is_file():
-                if searchTerm in oneItem.name:
+                if searchTerm in oneItem.name.lower():
                     eligibleFilePaths.append(os.path.join(directoryToSearch, oneItem))
             elif oneItem.is_dir():
                 eligibleFilePaths.extend(fileFinder(os.path.join(directoryToSearch, oneItem), searchTerm))
