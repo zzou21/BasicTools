@@ -7,6 +7,7 @@ const fs = require('node:fs')
 require('./tools/imageConverter')
 require('./tools/pdfMerger')
 require('./tools/fileFinder')
+require('./tools/imageCompressor')
 
 
 // listener for different tools being called by buttons and provide file paths for destinations
@@ -17,6 +18,7 @@ ipcMain.on('open-tool', (event, toolName) => {
     fileFinder: path.join(__dirname, '../renderer/tools/fileFinder/fileFinder.html'),
     imageConverter: path.join(__dirname, '../renderer/tools/imageConverter/imageConverter.html'),
     pdfMerger: path.join(__dirname, '../renderer/tools/pdfMerger/pdfMerger.html'),
+    imageCompressor: path.join(__dirname, '../renderer/tools/imageCompressor/imageCompressor.html')
     // add more tool links below
   }
 

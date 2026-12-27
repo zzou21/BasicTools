@@ -39,3 +39,16 @@ contextBridge.exposeInMainWorld('pdfMergerApi', {
   merge:          (options) => ipcRenderer.invoke('merger-merge', options),
   openOutputDir:  (dirPath) => ipcRenderer.send('converter-open-output-dir', dirPath),
 })
+
+// This is for the image compressor & resizer tool:
+contextBridge.exposeInMainWorld('compressorApi', {
+  selectFiles:    ()                   => ipcRenderer.invoke('compressor-select-files'),
+  selectOutputDir:()                   => ipcRenderer.invoke('compressor-select-output-dir'),
+  loadInfo:       (filePath)           => ipcRenderer.invoke('compressor-load-info', filePath),
+  measure:        (filePath)           => ipcRenderer.invoke('compressor-measure', filePath),
+  estimate:       (filePath, settings) => ipcRenderer.invoke('compressor-estimate', filePath, settings),
+  preview:        (filePath, settings) => ipcRenderer.invoke('compressor-preview', filePath, settings),
+  save:           (options)            => ipcRenderer.invoke('compressor-save', options),
+  openOutputDir:  (dirPath)            => ipcRenderer.send('compressor-open-output-dir', dirPath),
+  onProgress:     (callback)           => ipcRenderer.on('compressor-progress', (event, data) => callback(data)),
+})

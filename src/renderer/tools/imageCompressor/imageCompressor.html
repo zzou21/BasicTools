@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>Image Compressor and Resizer</title>
+    <link rel="stylesheet" href="../../assets/styles/styles.css" />
+    <link rel="stylesheet" href="imageCompressor.css" />
+
+</head>
+<body>
+    <div class="container">
+
+        <button class="tool-btn" data-tool="home">Back to Main Page</button>
+
+        <header class="header">
+        <h1 class="header__title">Image Compressor &amp; Resizer</h1>
+        <p class="header__desc">Make images smaller, one image at a time.</p>
+        </header>
+
+        <div class="divider"></div>
+
+        <!-- Step 1: select images -->
+        <section class="section">
+        <p class="section__label">1. Select Images</p>
+        <p class="section__description"><i>Basic Tools</i> can compress and resize these formats: JPEG, PNG, and HEIC/HEIF.
+        <br>
+        <br>
+        To select multiple photos, press and hold the CONTROL (or COMMAND, for Mac users) key and select your photos. You can press the "Choose Images" button again to add more photos.
+        </p>
+        <div class="row">
+            <button class="action-btn" id="selectFilesBtn">Choose Images</button>
+            <button class="action-btn" id="clearFilesBtn" disabled>Clear</button>
+        </div>
+        </section>
+
+        <!-- Step 2: settings for each image -->
+        <section class="section hidden" id="adjustSection">
+        <p class="section__label">2. Adjust Each Image</p>
+        <p class="section__description">Click on a photo to compare its original and compressed version. For each photo, choose its file type, quality, and size. The estimated file size updates as you change the settings.
+        <br>
+        <br>
+        Lower quality and smaller sizes make smaller files. A quality between 70 and 85 usually looks the same as the original. (Keyword is "usually." If an image's visual quality to a human matters a lot, you should do a few trial by error by clicking on the image to compare the original image and the image under your changes).
+        </p>
+        <ul id="imageList" class="image-list"></ul>
+        <p id="summaryLabel" class="summary-label"></p>
+        </section>
+
+        <!-- Step 3: save location -->
+        <section class="section">
+        <p class="section__label">3. Save Location</p>
+        <p class="section__description">Decide a place to save your edited photos. The original images are never changed. If a file with the same name already exists, a number is added to the new file's name. DOUBLE check the directory path shown below to make sure that you are putting the images in the folder you intend!</p>
+
+        <div class="shortcut-row">
+            <button class="action-btn shortcut-btn" data-dir="desktop">Desktop</button>
+            <button class="action-btn shortcut-btn" data-dir="documents">Documents</button>
+            <button class="action-btn shortcut-btn" data-dir="downloads">Downloads</button>
+            <button class="action-btn" id="selectOutputDirBtn">Choose Another Folder</button>
+        </div>
+
+        <div class="row">
+            <span id="outputDirLabel" class="dir-label">No folder selected</span>
+        </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Progress -->
+        <section class="section hidden" id="progressSection">
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <p id="progressLabel" class="progress-label"></p>
+        </section>
+
+        <!-- Save Button -->
+        <button class="action-btn action-btn--primary" id="saveBtn" disabled>
+        Compress &amp; Save Images
+        </button>
+
+        <!-- Results -->
+        <section class="section hidden" id="resultsSection">
+        <p id="resultsLabel" class="results-label"></p>
+        <button class="action-btn" id="openOutputDirBtn">Open Output Folder</button>
+        </section>
+
+        <div class="divider"></div>
+
+        </div>
+
+        <!-- enlarged view (lightbox) -->
+        <div id="viewer" class="viewer hidden">
+        <div class="viewer__bar">
+        <button class="action-btn" id="viewerPrevBtn" title="Previous image (Left arrow key)">←</button>
+        <button class="action-btn" id="viewerNextBtn" title="Next image (Right arrow key)">→</button>
+        <span id="viewerName" class="viewer__name"></span>
+        <div class="viewer__toggle">
+            <button class="action-btn viewer__mode is-active" id="viewerOriginalBtn">Original</button>
+            <button class="action-btn viewer__mode" id="viewerResultBtn">With my settings</button>
+        </div>
+        <button class="action-btn" id="viewerZoomBtn">Actual size</button>
+        <button class="action-btn" id="viewerCloseBtn" title="Close (Esc key)">✕</button>
+        </div>
+        <div id="viewerStage" class="viewer__stage">
+        <img id="viewerImg" class="viewer__img hidden" alt="Enlarged preview" />
+        <p id="viewerStatus" class="viewer__status">Loading...</p>
+        </div>
+        <p id="viewerInfo" class="viewer__info"></p>
+    </div>
+
+    <script src="imageCompressor.js"></script>
+
+</body>
+</html>

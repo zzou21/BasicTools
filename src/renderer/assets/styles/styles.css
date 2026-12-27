@@ -9,7 +9,7 @@
   --accent-dim: #555555;
   --text:       #111111;
   --text-muted: #888888;
-  --radius:     10px;
+  --radius:     0px;
   --transition: 0.18s ease;
   --surface-hover: #e8e8e8;
 
@@ -25,7 +25,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-family: 'Editorial New', monospace;
   /* min-height: 100vh; */
   display: flex;
   flex-direction: column;
@@ -96,7 +96,7 @@ body {
 .menubar {
   display: flex;
   gap: 4px;
-  animation: fadeUp 0.5s 0.15s ease both;
+  /* animation: fadeUp 0.5s 0.15s ease both; */
 }
 
 .menubar__item {
@@ -113,7 +113,7 @@ body {
 
 .menubar__item:hover {
   border-color: var(--accent);
-  background: var(--surface-hover);
+  /* background: var(--surface-hover); */
   /* transform: translateY(-2px); */
 }
 

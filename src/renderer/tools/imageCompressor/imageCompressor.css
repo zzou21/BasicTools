@@ -1,0 +1,440 @@
+/* styles for the Image Compressor & Resizer tool */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section__label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section__description {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Action buttons */
+.action-btn {
+  padding: 9px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.action-btn:hover {
+  border-color: var(--accent);
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.action-btn--primary {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Directory label */
+.dir-label {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* save location shortcuts */
+.shortcut-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.shortcut-btn {
+  padding: 6px 10px;
+}
+
+.shortcut-btn.is-active {
+  border-color: var(--accent);
+}
+
+/* list of image cards */
+.image-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 20px 0;
+  font-size: 12px;
+}
+
+/* short 100px line between two images */
+.image-card + .image-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100px;
+  height: 1px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+/* short 100px line between two images */
+.image-card + .image-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100px;
+  height: 1px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+/* thumbnail (click to enlarge) */
+.image-card__thumb {
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+  font-family: inherit;
+  color: var(--text-muted);
+  font-size: 10px;
+  transition: border-color var(--transition);
+}
+
+.image-card__thumb:hover {
+  border-color: var(--accent);
+}
+
+.image-card__thumb:disabled {
+  cursor: default;
+}
+
+.image-card__thumb img {
+  max-width: 100%;
+  max-height: 118px;
+  object-fit: contain;
+}
+
+/* settings next to the thumbnail */
+.image-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-card__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.image-card__remove {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 6px;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition);
+}
+
+.image-card__remove:hover {
+  color: var(--text);
+  background: var(--border);
+}
+
+.image-card__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-card__meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* one setting = label on the left, control on the right */
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.setting__label {
+  width: 64px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.setting__value {
+  width: 34px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 11px;
+}
+
+.setting__note {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.setting__note--warn {
+  color: var(--text);
+}
+
+.setting__range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+/* dropdowns and text boxes inside the cards */
+.select-input,
+.text-input {
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.select-input {
+  cursor: pointer;
+}
+
+.select-input:focus,
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-input--size {
+  flex: 0 0 64px;
+  width: 64px;
+}
+
+.setting__ext {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.setting__check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.setting__check input {
+  accent-color: var(--accent);
+}
+
+/* estimated size line at the bottom of each card */
+.image-card__estimate {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.image-card__estimate b {
+  color: var(--text);
+}
+
+.summary-label {
+  font-size: 12px;
+  color: var(--text);
+  text-align: right;
+}
+
+/* Progress bar */
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+
+  transition: width 0.2s ease;
+  width: 0%;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Results */
+.results-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* enlarged view (lightbox) */
+body.viewer-open {
+  overflow: hidden;   /* the page behind the enlarged view should not scroll */
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.viewer__bar .action-btn {
+  padding: 6px 10px;
+}
+
+.viewer__name {
+  flex: 1;
+  min-width: 80px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viewer__toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.viewer__mode.is-active {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.viewer__stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+/* "fit" mode: the whole image fits on screen */
+.viewer__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+/* "actual size" mode: 1 image pixel = 1 screen pixel, scroll to look around */
+.viewer__stage.is-zoomed {
+  display: block;
+}
+
+.viewer__stage.is-zoomed .viewer__img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.viewer__status {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.viewer__info {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* setting for tool buttons, like the homepage button */
+.tool-btn {
+  width: 30%;
+  padding: 0;
+  line-height: 2;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -21,18 +21,17 @@
       <header class="header">
         <h1 class="header__title">Basic Tools</h1>
         <p class="header__desc">
-          A minimum-computing tool suite of everyday digital and computational utilities designed to run locally on your machines.
+          A minimum-computing suite for file finding, resizing, combining, and similar basic functionalities.
         </p>
 
       </header>
-
 
 
       <div class="divider"></div>
 
       <nav class="menubar">
         <button class="menubar__item" data-action="about">About</button>
-        <!-- TODO: add more menu items here -->
+        <!-- add more menu items here -->
       </nav>
       
       <div class="divider"></div>
@@ -45,7 +44,7 @@
         3. Set onclick="openTool('yourToolName')" — the handler lives in ui.js.
         4. Remove the  tool-btn--soon  class and  disabled  attribute when ready.
       -->
-      <p class="header__desc">Choose a tool to use (with more tools to be added):</p>
+      <p class="header__desc">Choose a tool to use (I'm adding more tools):</p>
 
       <div class="tools-grid">
 
@@ -67,17 +66,19 @@
           <span class="tool-btn__hint">Combine multiple PDFs into one.</span>
         </button>
 
-        <!-- Tool 3 — pdf combiner -->
-        <button class="tool-btn">
-          <span class="tool-btn__name">More Tools To Be Released. Go to <i>Basic Tools</i>' website (in "About" above) to suggest a new tool to be added.</span>
-          <span class="tool-btn__hint"></span>
-        </button>
-
+        <!-- Tool 4 image compressor -->
+         <button class="tool-btn" data-tool="imageCompressor">
+          <span class="tool-btn__name">Image Compressor and Resizer</span>
+          <span class="tool-btn__hint">Make PNG and JGP images smaller.</span>
+         </button>
         
         <!-- more tools to be added -->
 
+        <p class="section__description">More tools to be added. Go to <i>Basic Tools</i>' website (below) to sign up for notifications for updates (or suggest to me a tool to add).</p>
+
+
       </div>
-      <p class="section__description">To report a bug, visit <i>Basic Tools</i>' <a href="https://zzou21.github.io/BasicToolsWeb/" target="_blank" rel="noopener noreferrer">website</a> and go to its "Contact" page.</p>
+      <p class="section__description"><i>Basic Tools</i>' <a href="https://zzou21.github.io/BasicToolsWeb/" target="_blank" rel="noopener noreferrer">website</a>.</p>
 
       <footer class="footer">
         <p id="info"></p>
